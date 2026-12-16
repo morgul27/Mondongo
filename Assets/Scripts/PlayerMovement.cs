@@ -7,12 +7,12 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (VD.isActive || PasswordTerminal.abierto) return;
+
         float x = Input.GetAxis("Horizontal");
-        float z = Input.GetAxis("Vertical");
+        float y = Input.GetAxis("Vertical");
 
-        Vector3 movimiento = new Vector3(x, 0f, z);
+        Vector3 movimiento = new Vector3(x, y, 0f);
         transform.Translate(movimiento * speed * Time.deltaTime);
-
-        if (VD.isActive) return;
     }
 }

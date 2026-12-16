@@ -1,0 +1,54 @@
+Edit the dialogue on the go.
+You can edit and add comments, edit the tags, and set node type.
+Do not attempt to add more nodes: the number of nodes must match when importing the text file.
+Do not modify the IDs.
+Do not add or remove empty lines.
+Do not restructure the data.
+
+Dialogue name: NPCDialog2
+---------------------------------
+#NODEID#
+0
+#TAG#
+NPC
+#ISPLAYER#
+False
+---
+#COMMENT#
+comentario 1
+---------------------------------
+#NODEID#
+1
+#TAG#
+NPC
+#ISPLAYER#
+False
+---
+#COMMENT#
+comentario 2 de NPC
+---------------------------------
+#NODEID#
+2
+#TAG#
+Player
+#ISPLAYER#
+True
+---
+#COMMENT#
+Comentario de jugador
+#COMMENT#
+comentario para finalizar
+#COMMENT#
+dsadasdasdasdbahsbdjasbdsabkdjsnhakjdhkjsa longo comentary for the example dsadfsa fdsadf  fsdf dsg fdg fd gfd g fd sg dfsg fd gfd 
+---------------------------------
+#NODEID#
+3
+#TAG#
+
+#ISPLAYER#
+True
+---
+#COMMENT#
+Comment...
+---------------------------------
+#END#

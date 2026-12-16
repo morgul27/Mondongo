@@ -6,10 +6,14 @@ using VIDE_Data;
 
 public class DialogueManager : MonoBehaviour
 {
-    public GameObject panel;
-    public TMP_Text npcText;
-    public Transform choicesContainer;
-    public Button choiceButtonPrefab;
+    [SerializeField] GameObject panel;
+    [SerializeField] TMP_Text npcText;
+    [SerializeField] Transform choicesContainer;
+    [SerializeField] Button choiceButtonPrefab;
+
+    [Header("Retratos")]
+    [SerializeField] Image npcImage;
+    [SerializeField] Image playerImage;
 
     List<GameObject> botones = new List<GameObject>();
 
@@ -29,6 +33,7 @@ public class DialogueManager : MonoBehaviour
 
         VD.BeginDialogue(dialogue);
         panel.SetActive(true);
+        Time.timeScale = 0f;
     }
 
     void Update()
@@ -58,6 +63,10 @@ public class DialogueManager : MonoBehaviour
 
         if (data.isPlayer)
         {
+            if (data.sprite != null) playerImage.sprite = data.sprite;
+            playerImage.gameObject.SetActive(true);
+            npcImage.gameObject.SetActive(false);
+
             npcText.text = "";
 
             for (int i = 0; i < data.comments.Length; i++)
@@ -65,11 +74,11 @@ public class DialogueManager : MonoBehaviour
                 Button b = Instantiate(choiceButtonPrefab, choicesContainer);
                 b.GetComponentInChildren<TMP_Text>().text = (i + 1) + ". " + data.comments[i];
                 // Con corchetes
-                //                (i + 1) + ") " + data.comments[i]
+                //(i + 1) + ") " + data.comments[i]
                 //// Con número en negrita y color (TMP admite rich text)
                 //"<b><color=#FFD700>" + (i + 1) + ".</color></b> " + data.comments[i]
 
-                int index = i; // copia necesaria para el listener
+                int index = i;
                 b.onClick.AddListener(() => SelectChoice(index));
 
                 botones.Add(b.gameObject);
@@ -77,6 +86,10 @@ public class DialogueManager : MonoBehaviour
         }
         else
         {
+            if (data.sprite != null) npcImage.sprite = data.sprite;
+            npcImage.gameObject.SetActive(true);
+            playerImage.gameObject.SetActive(false);
+
             npcText.text = data.comments[data.commentIndex];
         }
     }
@@ -100,6 +113,7 @@ public class DialogueManager : MonoBehaviour
         VD.EndDialogue();
         ClearChoices();
         panel.SetActive(false);
+        Time.timeScale = 1f;
     }
 
     void OnDisable()
@@ -107,5 +121,6 @@ public class DialogueManager : MonoBehaviour
         VD.OnNodeChange -= UpdateUI;
         VD.OnEnd -= EndDialogue;
         if (VD.isActive) VD.EndDialogue();
+        Time.timeScale = 1f;
     }
 }
