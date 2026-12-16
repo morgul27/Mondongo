@@ -33,6 +33,7 @@ public class DialogueManager : MonoBehaviour
 
         VD.BeginDialogue(dialogue);
         panel.SetActive(true);
+        Time.timeScale = 0f;
     }
 
     void Update()
@@ -77,12 +78,6 @@ public class DialogueManager : MonoBehaviour
                 //// Con número en negrita y color (TMP admite rich text)
                 //"<b><color=#FFD700>" + (i + 1) + ".</color></b> " + data.comments[i]
 
-                //// Icono de la opción
-                //Image icon = b.transform.Find("Icon").GetComponent<Image>();
-                //Sprite s = (data.sprites != null && i < data.sprites.Length) ? data.sprites[i] : null;
-                //icon.gameObject.SetActive(s != null);
-                //if (s != null) icon.sprite = s;
-
                 int index = i;
                 b.onClick.AddListener(() => SelectChoice(index));
 
@@ -118,6 +113,7 @@ public class DialogueManager : MonoBehaviour
         VD.EndDialogue();
         ClearChoices();
         panel.SetActive(false);
+        Time.timeScale = 1f;
     }
 
     void OnDisable()
@@ -125,5 +121,6 @@ public class DialogueManager : MonoBehaviour
         VD.OnNodeChange -= UpdateUI;
         VD.OnEnd -= EndDialogue;
         if (VD.isActive) VD.EndDialogue();
+        Time.timeScale = 1f;
     }
 }
