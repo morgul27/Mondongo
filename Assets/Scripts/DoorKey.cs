@@ -13,15 +13,27 @@ public class DoorKey : MonoBehaviour
 
     bool playerCerca;
 
+    string id;
+    bool abierta;
+
+
     void Start()
     {
+        id = EstadoMundo.CrearId(gameObject);
+
         if (aviso != null) aviso.SetActive(false);
         if (mensaje != null) mensaje.text = "";
+
+        if (EstadoMundo.puertasAbiertas.Contains(id))
+        {
+            abierta = true;
+            puerta.SetActive(false); // ya estaba abierta
+        }
     }
 
     void Update()
     {
-        if (!playerCerca || VD.isActive || PasswordTerminal.abierto) return;
+        if (abierta || !playerCerca || VD.isActive || PasswordTerminal.abierto) return;
 
         if (aviso != null) aviso.SetActive(true);
 
@@ -40,6 +52,8 @@ public class DoorKey : MonoBehaviour
         if (InventaryPlayer.inventaryPlayerInstance.Tiene(llaveNecesaria))
         {
             puerta.SetActive(false); // primero abrir
+            abierta = true;
+            EstadoMundo.puertasAbiertas.Add(id);
             if (consumirLlave) InventaryPlayer.inventaryPlayerInstance.Quitar(llaveNecesaria);
             if (aviso != null) aviso.SetActive(false);
 

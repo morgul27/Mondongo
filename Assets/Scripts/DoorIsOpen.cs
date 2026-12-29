@@ -8,6 +8,7 @@ public class DoorIsOpen : MonoBehaviour
 {
     [Header("Escena")]
     [SerializeField] int sceneIndex;
+    [SerializeField] string spawnDestino; // id del spawn del punto donde apareces en la escena nueva
 
     [Header("Llave (opcional)")]
     [SerializeField] bool necesitaLlave = true;
@@ -19,7 +20,7 @@ public class DoorIsOpen : MonoBehaviour
 
     [Header("Interfaz")]
     [SerializeField] GameObject avisoE;
-    [SerializeField] TMP_Text mensajeFaltaLLave;
+    [SerializeField] TMP_Text mensajeFaltaLlave;
 
     [Header("Visual (opcional)")]
     [SerializeField] GameObject objetoCerrado;
@@ -27,18 +28,25 @@ public class DoorIsOpen : MonoBehaviour
 
     bool playerCerca;
 
+    string id;
+
     void Start()
     {
-        if (!necesitaLlave) isOpen = true;
+        id = EstadoMundo.CrearId(gameObject);
+
+        if (!necesitaLlave || EstadoMundo.puertasAbiertas.Contains(id)) 
+            isOpen = true;
 
         if (avisoE != null) avisoE.SetActive(false);
-        if (mensajeFaltaLLave != null) mensajeFaltaLLave.text = "";
+        if (mensajeFaltaLlave != null) mensajeFaltaLlave.text = "";
         ActualizarVisual();
     }
 
 
     void Update()
     {
+        if (TransicionEscena.activa) return;
+
         if (!playerCerca || VD.isActive || PasswordTerminal.abierto) return;
 
         if (avisoE != null) avisoE.SetActive(true);
@@ -56,6 +64,7 @@ public class DoorIsOpen : MonoBehaviour
             {
                 if (consumirLlave) InventaryPlayer.inventaryPlayerInstance.Quitar(llaveNecesaria);
                 isOpen = true;
+                EstadoMundo.puertasAbiertas.Add(id);
                 ActualizarVisual();
                 MostrarMensaje("Has usado la llave");
             }
@@ -67,7 +76,9 @@ public class DoorIsOpen : MonoBehaviour
         }
 
         // Puerta abierta: cambiar de escena
-        SceneManager.LoadScene(sceneIndex);
+        if (avisoE != null) avisoE.SetActive(false);
+        EstadoMundo.spawnDestino = spawnDestino;
+        TransicionEscena.CambiarEscena(sceneIndex);
     }
 
     void ActualizarVisual()
@@ -78,16 +89,16 @@ public class DoorIsOpen : MonoBehaviour
 
     void MostrarMensaje(string texto)
     {
-        if (mensajeFaltaLLave == null) return;
+        if (mensajeFaltaLlave == null) return;
         StopAllCoroutines();
         StartCoroutine(MensajeTemporal(texto));
     }
 
     IEnumerator MensajeTemporal(string texto)
     {
-        mensajeFaltaLLave.text = texto;
+        mensajeFaltaLlave.text = texto;
         yield return new WaitForSecondsRealtime(2f);
-        mensajeFaltaLLave.text = "";
+        mensajeFaltaLlave.text = "";
     }
 
     void OnTriggerEnter2D(Collider2D other)
