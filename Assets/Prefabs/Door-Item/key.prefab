@@ -152,4 +152,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoRecogible
   item: {fileID: 11400000, guid: afbec04fcef2c78418069813d73c5196, type: 2}
-  aviso: {fileID: 0}
+  aviso: {fileID: 3964719137299807945, guid: a49b4305f7bfebf439c6c0b1215b2df4, type: 3}

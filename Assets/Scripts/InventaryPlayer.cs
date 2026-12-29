@@ -14,7 +14,7 @@ public class InventaryPlayer : MonoBehaviour
 
     [SerializeField] Image[] slots;          // los Image que ya tienes, en orden
     [SerializeField] Sprite spriteVacio;     // opcional: lo que se ve en un slot sin objeto
-    List<ItemData> objetos = new List<ItemData>();
+    static List<ItemData> objetos = new List<ItemData>();
 
     void Awake()
     {
@@ -24,6 +24,12 @@ public class InventaryPlayer : MonoBehaviour
     void Start()
     {
         Refrescar();
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ReiniciarAlEmpezar()
+    {
+        objetos = new List<ItemData>();
     }
 
 

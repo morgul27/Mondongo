@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using VIDE_Data;
 
 public class ObjetoRecogible : MonoBehaviour
@@ -6,10 +8,32 @@ public class ObjetoRecogible : MonoBehaviour
     [SerializeField] ItemData item;
     [SerializeField] GameObject aviso;
 
+    static HashSet<string> recogidos = new HashSet<string>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void Reiniciar()
+    {
+        recogidos = new HashSet<string>();
+    }
+
+    string id;
     bool playerCerca;
+
+    void Awake()
+    {
+        // Id automático: escena + nombre + posición
+        Vector3 p = transform.position;
+        id = SceneManager.GetActiveScene().name + "_" + gameObject.name + "_" +
+             Mathf.RoundToInt(p.x * 100) + "_" + Mathf.RoundToInt(p.y * 100);
+    }
 
     void Start()
     {
+        if (recogidos.Contains(id))
+        {
+            Destroy(gameObject); // ya lo cogiste antes: no aparece
+            return;
+        }
         if (aviso != null) aviso.SetActive(false);
     }
 
@@ -25,7 +49,9 @@ public class ObjetoRecogible : MonoBehaviour
 
     void Recoger()
     {
-        InventaryPlayer.inventaryPlayerInstance.Agregar(item);
+        if (!InventaryPlayer.inventaryPlayerInstance.Agregar(item)) return; // inventario lleno
+
+        recogidos.Add(id);
         if (aviso != null) aviso.SetActive(false);
         Destroy(gameObject);
     }

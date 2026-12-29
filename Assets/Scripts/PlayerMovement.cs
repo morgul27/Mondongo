@@ -7,7 +7,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (VD.isActive || PasswordTerminal.abierto) return;
+        if (VD.isActive || PasswordTerminal.abierto || TransicionEscena.activa) return;
 
         float x = Input.GetAxis("Horizontal");
         float y = Input.GetAxis("Vertical");
