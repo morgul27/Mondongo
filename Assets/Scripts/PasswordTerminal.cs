@@ -8,6 +8,8 @@ public class PasswordTerminal : MonoBehaviour
 {
     public static bool abierto;
 
+    public static int frameCierre = -1;
+
     [Header("Contraseña")]
     [SerializeField] string clave = "contraseña";
     [SerializeField] bool distinguirMayusculas = false;
@@ -44,7 +46,7 @@ public class PasswordTerminal : MonoBehaviour
             return;
         }
 
-        if (abierto || VD.isActive) return;
+        if (abierto || VD.isActive || PauseMenu.isPaused) return;
 
         if (playerCerca)
         {
@@ -105,6 +107,7 @@ public class PasswordTerminal : MonoBehaviour
 
     void Cerrar()
     {
+        frameCierre = Time.frameCount;
         campo.DeactivateInputField();
         panel.SetActive(false);
         esteAbierto = false;

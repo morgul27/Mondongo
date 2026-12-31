@@ -29,7 +29,7 @@ public class ObjetoRecogible : MonoBehaviour
 
     void Start()
     {
-        if (recogidos.Contains(id))
+        if (EstadoMundo.recogidos.Contains(id))
         {
             Destroy(gameObject); // ya lo cogiste antes: no aparece
             return;
@@ -39,7 +39,7 @@ public class ObjetoRecogible : MonoBehaviour
 
     void Update()
     {
-        if (!playerCerca || VD.isActive || PasswordTerminal.abierto) return;
+        if (!playerCerca || VD.isActive || PasswordTerminal.abierto || PauseMenu.isPaused) return;
 
         if (aviso != null) aviso.SetActive(true);
 
@@ -51,7 +51,7 @@ public class ObjetoRecogible : MonoBehaviour
     {
         if (!InventaryPlayer.inventaryPlayerInstance.Agregar(item)) return; // inventario lleno
 
-        recogidos.Add(id);
+        EstadoMundo.recogidos.Add(id);
         if (aviso != null) aviso.SetActive(false);
         Destroy(gameObject);
     }

@@ -17,6 +17,8 @@ public class NPCInteract : MonoBehaviour
 
     void Update()
     {
+        if (PauseMenu.isPaused) return;
+
         if (playerCerca && EPulseText != null)
             EPulseText.SetActive(!VD.isActive);
 

@@ -4,15 +4,29 @@ using UnityEngine.SceneManagement;
 
 public static class EstadoMundo
 {
+    public static bool hayPartida;
     public static HashSet<string> puertasAbiertas = new HashSet<string>();
-    public static string spawnDestino = "";
+public static HashSet<string> recogidos = new HashSet<string>(); // movido desde ObjetoRecogible
+        public static string spawnDestino = "";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reiniciar()
     {
         puertasAbiertas = new HashSet<string>(); // limpia al dar a Play
+        recogidos = new HashSet<string>();
         spawnDestino = "";
+        hayPartida = false;
     }
+
+    public static void NuevaPartida()
+    {
+        puertasAbiertas.Clear();
+        recogidos.Clear();
+        spawnDestino = "";
+        InventaryPlayer.Vaciar();
+        hayPartida = true;
+    }
+
 
     // Id automático: escena + nombre + posición
     public static string CrearId(GameObject go)
