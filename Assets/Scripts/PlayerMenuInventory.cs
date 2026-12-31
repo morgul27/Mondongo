@@ -16,7 +16,7 @@ public class PlayerMenuInventory : MonoBehaviour
 
     void Update()
     {
-        if (VD.isActive || PasswordTerminal.abierto)
+        if (VD.isActive || PasswordTerminal.abierto || PauseMenu.isPaused)
         {
             if (isOpenInventory)
             {

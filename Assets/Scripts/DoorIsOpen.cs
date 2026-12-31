@@ -47,7 +47,7 @@ public class DoorIsOpen : MonoBehaviour
     {
         if (TransicionEscena.activa) return;
 
-        if (!playerCerca || VD.isActive || PasswordTerminal.abierto) return;
+        if (!playerCerca || VD.isActive || PasswordTerminal.abierto || PauseMenu.isPaused) return;
 
         if (avisoE != null) avisoE.SetActive(true);
 

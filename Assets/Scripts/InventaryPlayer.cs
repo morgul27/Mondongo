@@ -78,4 +78,9 @@ public class InventaryPlayer : MonoBehaviour
             }
         }
     }
+
+    public static void Vaciar()
+    {
+        objetos.Clear();
+    }
 }
