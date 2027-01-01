@@ -6,6 +6,17 @@ public class GestorSpawn : MonoBehaviour
 
     void Start()
     {
+        GameObject jugador = GameObject.FindWithTag("Player");
+        if (jugador == null) return;
+
+        if (EstadoMundo.usarPosicion)
+        {
+            jugador.transform.position = EstadoMundo.posicionPendiente;
+            EstadoMundo.usarPosicion = false;
+            EstadoMundo.spawnDestino = "";
+            return;
+        }
+
         string destino = string.IsNullOrEmpty(EstadoMundo.spawnDestino)
             ? spawnPorDefecto
             : EstadoMundo.spawnDestino;
@@ -13,9 +24,6 @@ public class GestorSpawn : MonoBehaviour
         EstadoMundo.spawnDestino = "";
 
         if (string.IsNullOrEmpty(destino)) return;
-
-        GameObject jugador = GameObject.FindWithTag("Player");
-        if (jugador == null) return;
 
         foreach (PuntoSpawn p in FindObjectsByType<PuntoSpawn>(FindObjectsSortMode.None))
         {
