@@ -23,6 +23,7 @@ public class PauseMenu : MonoBehaviour
 
         if (VD.isActive || PasswordTerminal.abierto || TransicionEscena.activa) return;
         if (PasswordTerminal.frameCierre == Time.frameCount) return;
+        if (SaveMenu.abierto || SaveMenu.frameCierre == Time.frameCount) return;
 
         if (isPaused) ResumeGame();
         else PauseGame();

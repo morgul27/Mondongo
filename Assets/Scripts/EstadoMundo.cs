@@ -6,8 +6,12 @@ public static class EstadoMundo
 {
     public static bool hayPartida;
     public static HashSet<string> puertasAbiertas = new HashSet<string>();
-public static HashSet<string> recogidos = new HashSet<string>(); // movido desde ObjetoRecogible
-        public static string spawnDestino = "";
+    public static HashSet<string> recogidos = new HashSet<string>(); // movido desde ObjetoRecogible
+    public static string spawnDestino = "";
+
+    public static Vector2 posicionPendiente;
+    public static bool usarPosicion;
+
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reiniciar()

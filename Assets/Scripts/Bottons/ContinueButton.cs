@@ -4,8 +4,27 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Button))]
 public class ContinueButton : MonoBehaviour
 {
+    [SerializeField] LoadMenu menuCargar;
+
+    Button boton;
+
+    void Awake()
+    {
+        boton = GetComponent<Button>();
+    }
+
     void Start()
     {
-        GetComponent<Button>().interactable = EstadoMundo.hayPartida;
+        Refrescar();
+    }
+
+    public void Refrescar()
+    {
+        boton.interactable = SaveSystem.HayAlgunGuardado();
+    }
+
+    public void Continuar()
+    {
+        menuCargar.Abrir();
     }
 }

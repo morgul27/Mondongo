@@ -83,4 +83,23 @@ public class InventaryPlayer : MonoBehaviour
     {
         objetos.Clear();
     }
+
+
+    //Para cargar partida
+    public static List<string> ObtenerIds()
+    {
+        List<string> ids = new List<string>();
+        foreach (ItemData o in objetos) ids.Add(o.name);
+        return ids;
+    }
+
+    public static void Restaurar(List<string> ids)
+    {
+        objetos.Clear();
+        ItemData[] todos = Resources.LoadAll<ItemData>("Items");
+
+        foreach (string id in ids)
+            foreach (ItemData it in todos)
+                if (it.name == id) { objetos.Add(it); break; }
+    }
 }
